@@ -1,0 +1,161 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+}
+
+.home {
+  height: 100vh;
+  background: black;
+}
+
+.home-overlay {
+  position: fixed;
+  inset: 0;
+  background: url("images/flames.gif") center/cover;
+  opacity: 0.3;
+}
+
+.home-container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.big-title {
+  font-size: 4rem;
+}
+
+.subtitle {
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 10px;
+  font-size: 1rem;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 1rem;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.test-container,
+.result-container,
+.wall-container {
+  max-width: 700px;
+  margin: auto;
+  padding: 40px;
+  text-align: center;
+}
+
+#choices {
+   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* avant 150px → 250px pour agrandir */
+  gap: 20px;
+  margin: 30px 0;
+}
+.choice {
+  border: 2px solid white;
+  padding: 20px;      /* avant 20px → 30px pour plus d'espace intérieur */
+  cursor: pointer;
+  height: 150px;      /* nouvelle hauteur fixe pour toutes les cases */
+  display: flex;      
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;   /* empêche contenu de déborder */
+}
+
+.choice img,
+.choice video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* conserve le ratio et ne déforme pas */
+}
+
+.choice.selected {
+  background: white;
+  color: black;
+}
+
+
+.wall-card {
+  border: 1px solid white;
+  padding: 15px;
+  margin: 10px 0;
+}
+
+.link {
+  display: block;
+  margin-top: 30px;
+  color: white;
+}
+
+/* FLAMMES */
+.flames {
+  position: fixed;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background-image: url("images/flames.gif"); /* 🔥 METS TON GIF ICI */
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.6;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flames-left {
+  left: 0;
+}
+
+.flames-right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+
+.big-arrow {
+  display: block;
+  margin: 0 auto 10px auto; /* centré + espace sous la flèche */
+  width: 500px; /* GROS */
+}
+
+.big-arrow {
+  transform: translateY(-280px);
+}
+
+
+.flame-left,
+.flame-right {
+  position: fixed;        /* reste en place même si la page défile */
+  bottom: 0;              /* en bas de la page */
+  width: 150px;           /* ajuste la taille du GIF */
+  height: auto;
+  z-index: 1000;          /* au-dessus de tout */
+  pointer-events: none;   /* pour que ça ne bloque pas les clics */
+}
+
+.flame-left {
+  left: 0;                /* à gauche */
+}
+
+.flame-right {
+  right: 0;               /* à droite */
+}
+
+.choice video {
+  max-width: 100%;  /* la vidéo ne dépassera pas le carré */
+  height: auto;     /* conserve le ratio */
+  display: block;   /* centrage correct */
+  margin: 0 auto;
+  border-radius: 5px; /* optionnel pour arrondir les coins */
+}
+
+
+

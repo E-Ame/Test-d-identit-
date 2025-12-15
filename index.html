@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Test d'identité</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+  <div class="home-overlay"></div>
+
+  <main class="home-container">
+    <h1 class="big-title">TEST D’IDENTITÉ</h1>
+    <p class="subtitle">Découvre enfin qui tu es vraiment.</p>
+
+    <div class="nickname-box">
+      <input type="text" id="nickname" placeholder="Entre ton prénom ou surnom">
+    </div>
+
+    <button id="start-btn" disabled>COMMENCER</button>
+  </main>
+
+  <script>
+    const input = document.getElementById('nickname');
+    const btn = document.getElementById('start-btn');
+
+    input.addEventListener('input', () => {
+      if (input.value.trim() !== '') {
+        btn.disabled = false;
+        localStorage.setItem('nickname', input.value.trim());
+      } else {
+        btn.disabled = true;
+      }
+    });
+
+    btn.addEventListener('click', () => {
+      window.location.href = 'test.html';
+    });
+  </script>
+
+<img src="images/arrow.gif" class="big-arrow">
+
+
+
+</body>
+</html>
+

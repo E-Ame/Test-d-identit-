@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Résultat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="result-container">
+    <h1>Ton identité</h1>
+
+    <div class="result-box">
+      <p id="final-result"></p>
+    </div>
+
+    <a href="mur.html" class="link">Voir le mur des identités</a>
+  </main>
+
+  <script>
+    const result = localStorage.getItem('finalResult');
+    document.getElementById('final-result').innerText = result;
+  </script>
+
+</body>
+</html>
+
